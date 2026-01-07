@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuestArcade | Anime, Math & Valorant Quizzes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page" id="mainContent">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-circle">Q</div>
+        <div>
+          <div class="brand-title">QuestArcade</div>
+          <div class="brand-sub">Pick a world. Beat the clock.</div>
+        </div>
+      </div>
+      <div class="profile-area">
+        <div class="profile-chip" id="profileChip">
+          <div class="avatar" id="profileAvatar">G</div>
+          <div class="profile-meta">
+            <span id="profileName">Guest</span>
+            <small id="profileTag">Tap to set profile</small>
+          </div>
+        </div>
+        <button class="ghost-btn" id="resetStatsBtn" title="Clear local stats">Reset stats</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card hero">
+        <div>
+          <p class="eyebrow">Choose your arena</p>
+          <h1>Anime, Math & Valorant quizzes with pace control.</h1>
+          <p class="lead">10 curated questions per run. Timers at 2, 10, or 20 minutes. Fresh pulls so questions don't repeat until the bank is cycled.</p>
+          <div class="cta-row">
+            <label class="select-label">
+              Timer
+              <select id="timerSelect">
+                <option value="2">Rapid · 2 min</option>
+                <option value="10" selected>Standard · 10 min</option>
+                <option value="20">Marathon · 20 min</option>
+              </select>
+            </label>
+            <label class="select-label">
+              Quiz
+              <select id="quizSelect">
+                <option value="anime">Anime (Naruto, JoJo, One Piece)</option>
+                <option value="math">Math (BODMAS & light integration)</option>
+                <option value="valorant">Valorant Agents</option>
+              </select>
+            </label>
+            <button id="startBtn" class="primary-btn">Start quiz</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-value" id="statRuns">0</div>
+            <div class="stat-label">Total runs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="statBest">—</div>
+            <div class="stat-label">Best score</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="statAvg">—</div>
+            <div class="stat-label">Avg percentile</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card quiz-card">
+        <div class="quiz-header">
+          <div>
+            <p class="eyebrow" id="quizCategoryLabel">No quiz running</p>
+            <h2 id="quizTitle">Pick a quiz to begin</h2>
+          </div>
+          <div class="timer">
+            <span class="dot"></span>
+            <span id="timerDisplay">00:00</span>
+          </div>
+        </div>
+
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
+          <div class="progress-text" id="progressText">0 / 10</div>
+        </div>
+
+        <div id="questionArea" class="question-area">
+          <p class="muted">Questions will appear here once you start.</p>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" class="primary-btn" disabled>Submit quiz</button>
+          <button id="restartBtn" class="ghost-btn" disabled>Restart quiz</button>
+        </div>
+      </section>
+
+      <section class="card results-card" id="resultsCard" hidden>
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Result</p>
+            <h3 id="resultTitle">Your score</h3>
+          </div>
+          <div class="pill" id="resultBadge">Pending</div>
+        </div>
+        <div class="results-grid">
+          <div class="result-block">
+            <div class="result-label">Score</div>
+            <div class="result-value" id="resultScore">—</div>
+            <div class="result-sub" id="resultDetail">—</div>
+          </div>
+          <div class="result-block">
+            <div class="result-label">Percentile vs your history</div>
+            <div class="result-value" id="resultPercentile">—</div>
+            <div class="result-sub" id="resultComparison">—</div>
+          </div>
+          <div class="result-block">
+            <div class="result-label">Time left</div>
+            <div class="result-value" id="resultTime">—</div>
+            <div class="result-sub" id="resultTimerChoice">—</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Profile</p>
+          <h3>Set your quiz identity</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" style="display: none;">✕</button>
+      </div>
+      <form id="profileForm" class="modal-body">
+        <label class="input-label">Display name
+          <input type="text" id="nameInput" placeholder="e.g., Sakura" required>
+        </label>
+        <label class="input-label">Accent color
+          <input type="color" id="colorInput" value="#7c3aed">
+        </label>
+        <button type="button" class="primary-btn full" onclick="if (typeof saveProfile === 'function') { saveProfile(event); } else { setTimeout(() => location.reload(), 100); }">Save profile</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
